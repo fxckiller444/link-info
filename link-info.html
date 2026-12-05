@@ -5,58 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>링크 정보</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--fg:#17212e;--sub:#667385;--line:#d8dee7;--acc:#2857c5;--ok:#0b8b65;--bad:#c62828;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--fg:#e8edf4;--sub:#98a5b6;--line:#2d3946;--acc:#7aa9ff;--ok:#6ea8ff;--bad:#ff7b72;color-scheme:dark}}
+:root{--bg:#000;--card:#0b0d12;--fg:#f2f5fb;--sub:#8b94a7;--line:#1c212c;--acc:#5b8cff;--acc2:#36e0ff;--ok:#4da3ff;--bad:#ff5d6c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}
-main{max-width:760px;margin:auto;padding:28px 20px 44px}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
-.brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;letter-spacing:.08em;color:var(--sub)}
-.brand-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:var(--acc);color:white;font-size:15px}
-.lang{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.lang button{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:650;padding:6px 10px;border-radius:999px;cursor:pointer}
-.lang button.active{background:var(--acc);color:#fff}
-.hero{margin-bottom:24px}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--acc);font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 13%,transparent)}
-h1{font-size:clamp(29px,6vw,38px);line-height:1.2;letter-spacing:-.045em;margin:0 0 9px;font-weight:800}
-.subtitle{margin:0;color:var(--sub);font-size:14px;max-width:540px}
-.search-panel{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgb(23 33 46 / .055)}
-form{display:flex;gap:9px}
-input{flex:1;min-width:0;font-size:16px;padding:14px 15px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--fg);outline:none}
-input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
-.search-btn{font-size:15px;padding:0 22px;border:0;border-radius:11px;background:var(--acc);color:white;font-weight:700;cursor:pointer}
-.search-btn:hover{filter:brightness(1.08)}
-.examples{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:12px}
-.examples-label{font-size:12px;color:var(--sub);margin-right:2px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
-.chip:hover{border-color:var(--acc);color:var(--acc)}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 2px 12px}
-.section-head h2{font-size:15px;margin:0;color:var(--fg);letter-spacing:-.02em}
-.section-head p{font-size:11px;color:var(--sub);margin:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif;word-break:keep-all}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 38% at 50% 0,rgb(70 110 255 / .24),transparent 70%),linear-gradient(rgb(255 255 255 / .035) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgb(255 255 255 / .035) 1px,transparent 1px) 0 0/32px 100%;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+main{position:relative;max-width:760px;margin:auto;padding:24px 18px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:9px;font:700 12px var(--mono);letter-spacing:.18em}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-size:16px}
+.lang{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+button{font-family:inherit;cursor:pointer}
+.lang button{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:650;padding:6px 11px;border-radius:999px}
+.lang button.active{background:var(--fg);color:#000}
+.hero{text-align:center;margin-bottom:24px}
+.orbit{position:relative;width:132px;height:132px;margin:0 auto 18px}
+.orbit i{position:absolute;inset:0;border:1px solid rgb(91 140 255 / .35);border-radius:50%}
+.orbit i:nth-child(2){inset:0 34px;border-color:rgb(54 224 255 / .45)}
+.orbit i:nth-child(3){inset:34px 0;border-color:rgb(54 224 255 / .45)}
+.orbit b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 70%,rgb(54 224 255 / .45));animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eyebrow{font:700 11px var(--mono);letter-spacing:.2em;color:var(--acc2);margin-bottom:8px}
+h1{font-size:clamp(36px,11vw,54px);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px;font-weight:850;background:linear-gradient(100deg,#fff 20%,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:0 auto;color:var(--sub);font-size:14px;max-width:430px}
+.search-panel{padding:1px;border-radius:18px;background:linear-gradient(120deg,var(--acc),var(--line) 45%,var(--acc2));box-shadow:0 0 38px rgb(91 140 255 / .22)}
+.search-panel form,.examples{background:var(--card);padding:12px}
+form{display:flex;gap:8px;border-radius:17px 17px 0 0}
+input{flex:1;min-width:0;font:16px var(--mono);padding:14px;border:1px solid var(--line);border-radius:11px;background:#000;color:var(--fg);outline:none}
+input:focus{border-color:var(--acc2)}
+.search-btn{font-size:15px;padding:0 20px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-weight:800;white-space:nowrap}
+.examples{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:0;border-radius:0 0 17px 17px}
+.examples-label{font-size:12px;color:var(--sub)}
+.chip{border:1px solid var(--line);background:#000;color:var(--sub);border-radius:999px;padding:5px 10px;font:12px var(--mono)}
+.chip:hover{border-color:var(--acc2);color:var(--acc2)}
+button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:32px 2px 12px}
+.section-head h2{font-size:16px;margin:0}.section-head p{font-size:11px;color:var(--sub);margin:0}
 .features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.feature{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;min-height:118px}
-.feature-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc);font-size:17px;margin-bottom:10px}
-.feature h3{font-size:13px;margin:0 0 4px}
-.feature p{font-size:12px;line-height:1.45;color:var(--sub);margin:0}
-.how{margin-top:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.step{display:flex;gap:9px;align-items:flex-start}
-.step-num{flex:0 0 23px;height:23px;border-radius:8px;background:var(--bg);color:var(--acc);display:grid;place-items:center;font-size:11px;font-weight:800}
-.step strong{display:block;font-size:12px;margin-bottom:2px}
-.step span{display:block;font-size:11px;color:var(--sub);line-height:1.4}
-.disclaimer{margin:14px 2px 0;color:var(--sub);font-size:11px;line-height:1.5}
+.feature,.how,section{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.feature{padding:15px;background-image:linear-gradient(160deg,rgb(91 140 255 / .13),transparent 55%)}
+.feature-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:1px solid rgb(54 224 255 / .35);color:var(--acc2);font-size:18px;margin-bottom:12px}
+.feature h3{font-size:14px;margin:0 0 4px}.feature p{font-size:12px;color:var(--sub);margin:0}
+.how{padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{display:flex;gap:10px}.step-num{flex:0 0 auto;color:var(--acc2);font:700 13px var(--mono)}
+.step strong{display:block;font-size:13px}.step span:not(.step-num){display:block;font-size:12px;color:var(--sub)}
+.disclaimer{margin:14px 2px 0;color:var(--sub);font-size:11px}
+footer{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--sub);font-size:11px}
 #out{scroll-margin-top:14px}
-footer{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--sub);font-size:11px}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:12px;box-shadow:0 2px 10px rgb(23 33 46 / .045)}
-section h2{font-size:14px;margin:0 0 7px;color:var(--acc)}
-dl{display:grid;grid-template-columns:104px 1fr;gap:5px 9px;margin:0;font-size:13px}
-dt{color:var(--sub)}
-dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
-.ok{color:var(--ok);font-weight:650}.bad{color:var(--bad);font-weight:650}
-.sum{display:flex;gap:14px;padding:4px 0 10px;font-size:12px}.note{color:var(--sub);margin:0;font-size:12px}
-.country{border-top:1px solid var(--line);padding:10px 0}.name{font-weight:700;margin-bottom:4px;font-size:13px}
-.probe{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-top:6px;overflow-wrap:anywhere;font-size:12px}.probe>span{min-width:0}.where{grid-column:1/-1;color:var(--sub);font-size:11px}.time{font-variant-numeric:tabular-nums;color:var(--sub);text-align:right}.bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sub)}.bar.ok{background:var(--ok)}.bar.bad{background:var(--bad)}.help{grid-column:1/-1}
-@media(max-width:520px){main{padding:20px 16px 34px}.topbar{margin-bottom:28px}.search-panel{padding:12px}form{gap:7px}input{padding:13px 12px}.search-btn{padding:0 17px}.features{gap:8px}.feature{padding:13px;min-height:126px}.how{grid-template-columns:1fr;gap:11px}.section-head{margin-top:25px}footer{margin-top:24px}}
+section{padding:15px;margin-top:12px}
+section h2{font-size:13px;margin:0 0 10px;color:var(--acc2);letter-spacing:.04em}
+dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px 10px;margin:0;font-size:13px}
+dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line;font-family:var(--mono)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px;text-align:center;font-size:14px}
+.sum span{padding:10px 4px;border:1px solid var(--line);border-radius:11px;background:#000}
+.note{color:var(--sub);margin:0;font-size:12px}
+.country{border-top:1px solid var(--line);padding:11px 0}.name{font-weight:700;margin-bottom:4px;font-size:13px}
+.probe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin-top:6px;overflow-wrap:anywhere;font:12px var(--mono)}
+.where{grid-column:1/-1;color:var(--sub);font-size:11px}.time{color:var(--sub);text-align:right}
+.bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sub)}.bar.ok{background:linear-gradient(90deg,var(--acc),var(--acc2))}.bar.bad{background:var(--bad)}
+.help{grid-column:1/-1;font-family:system-ui,sans-serif}
+@media(max-width:520px){.how{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.orbit b{animation:none}}
 </style>
 </head>
 <body>
@@ -69,6 +78,7 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
     </div>
   </div>
   <header class="hero">
+    <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
     <div class="eyebrow" data-i18n="eyebrow">LINK & NETWORK TOOL</div>
     <h1 data-i18n="title">링크 정보</h1>
     <p class="subtitle" data-i18n="subtitle">링크 하나로 도메인, IP, DNS와 전 세계 접속 상태를 간편하게 확인하세요.</p>
@@ -84,6 +94,7 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
       <button class="chip" type="button" data-example="https://github.com">github.com</button>
     </div>
   </div>
+  <div id="out" aria-live="polite"></div>
   <div class="section-head"><h2 data-i18n="featuresTitle">무엇을 확인할 수 있나요?</h2><p data-i18n="featuresSub">한 번의 조회로 확인</p></div>
   <div class="features">
     <article class="feature"><div class="feature-icon">⌕</div><h3 data-i18n="f1t">도메인 및 DNS</h3><p data-i18n="f1d">도메인의 IPv4, IPv6 주소와 DNS 레코드를 확인합니다.</p></article>
@@ -98,18 +109,25 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
     <div class="step"><span class="step-num">03</span><div><strong data-i18n="s3t">결과 확인</strong><span data-i18n="s3d">DNS, IP 정보와 접속 결과를 확인하세요.</span></div></div>
   </div>
   <p class="disclaimer" data-i18n="disclaimer">※ 조회 결과는 외부 공개 API 및 측정 서버를 통해 제공되며, 실제 사용자 환경이나 접속 가능 여부와 다를 수 있습니다.</p>
-  <div id="out" aria-live="polite"></div>
   <footer><span>LINK INFO</span><span data-i18n="footer">간편한 링크 및 네트워크 정보 도구</span></footer>
 </main>
 <script>
 const out = document.getElementById('out');
 let run = 0;
 const I18N = {"ko": {"eyebrow": "LINK & NETWORK TOOL", "title": "링크 정보", "subtitle": "링크 하나로 도메인, IP, DNS와 전 세계 접속 상태를 간편하게 확인하세요.", "try": "빠른 입력", "placeholder": "링크, 도메인 또는 IP", "search": "조회", "featuresTitle": "무엇을 확인할 수 있나요?", "featuresSub": "한 번의 조회로 확인", "f1t": "도메인 및 DNS", "f1d": "도메인의 IPv4, IPv6 주소와 DNS 레코드를 확인합니다.", "f2t": "IP 위치 정보", "f2d": "IP의 국가, 지역, 시간대와 네트워크 정보를 살펴봅니다.", "f3t": "글로벌 접속 테스트", "f3d": "여러 국가의 측정 지점에서 사이트 응답 상태를 확인합니다.", "f4t": "응답 시간 확인", "f4d": "내 기기와 해외 측정 지점의 응답 시간을 비교합니다.", "howTitle": "간단한 사용 방법", "howSub": "3단계로 끝", "s1t": "주소 입력", "s1d": "URL, 도메인 또는 IP를 입력하세요.", "s2t": "조회 시작", "s2d": "조회 버튼을 눌러 분석을 시작하세요.", "s3t": "결과 확인", "s3d": "DNS, IP 정보와 접속 결과를 확인하세요.", "disclaimer": "※ 조회 결과는 외부 공개 API 및 측정 서버를 통해 제공되며, 실제 사용자 환경이나 접속 가능 여부와 다를 수 있습니다.", "footer": "간편한 링크 및 네트워크 정보 도구"}, "en": {"eyebrow": "LINK & NETWORK TOOL", "title": "Link Information", "subtitle": "Check domain, IP, DNS records, and global connectivity with a single lookup.", "try": "Try an example", "placeholder": "Link, domain, or IP address", "search": "Lookup", "featuresTitle": "What can you check?", "featuresSub": "All in one lookup", "f1t": "Domain & DNS", "f1d": "Check a domain’s IPv4, IPv6 addresses, and DNS records.", "f2t": "IP geolocation", "f2d": "View an IP’s country, region, timezone, and network details.", "f3t": "Global connectivity", "f3d": "Check website response from measurement points around the world.", "f4t": "Response time", "f4d": "Compare response times from your device and global probes.", "howTitle": "How it works", "howSub": "Three simple steps", "s1t": "Enter an address", "s1d": "Type a URL, domain, or IP address.", "s2t": "Start lookup", "s2d": "Press Lookup to start the checks.", "s3t": "View the results", "s3d": "Review DNS, IP details, and connectivity results.", "disclaimer": "※ Results are provided by external public APIs and measurement servers. They may differ from your actual network or browsing experience.", "footer": "A simple link and network information tool"}};
-let language = localStorage.getItem('linkInfoLanguage') || 'ko';
+let language = 'ko';
+try { if (localStorage.getItem('linkInfoLanguage') === 'en') language = 'en'; } catch {}
+const P = (ko, en) => ({ ko, en });
+function set(node, v) {
+  if (v && typeof v === 'object') { node.dataset.ko = v.ko; node.dataset.en = v.en; node.textContent = v[language]; }
+  else { delete node.dataset.ko; delete node.dataset.en; node.textContent = v; }
+}
 function tr(key){ return (I18N[language] && I18N[language][key]) || I18N.ko[key] || key; }
 function applyLanguage(lang){
-  language = lang; localStorage.setItem('linkInfoLanguage',lang);
+  language = lang; try { localStorage.setItem('linkInfoLanguage', lang); } catch {}
   document.documentElement.lang = lang;
+  document.title = lang === 'ko' ? '링크 정보' : 'Link Information';
+  document.querySelectorAll('[data-ko]').forEach(n => { n.textContent = n.dataset[lang]; });
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = tr(node.dataset.i18n); });
   const q=document.getElementById('q'); q.placeholder=tr('placeholder'); q.setAttribute('aria-label',tr('placeholder'));
   document.getElementById('searchBtn').textContent=tr('search');
@@ -125,14 +143,14 @@ applyLanguage(language);
 
 function parse(text) {
   let s = text.trim();
-  if (!s) throw new Error('링크를 입력해 주세요.');
+  if (!s) throw P('링크를 입력해 주세요.', 'Please enter a link.');
   if (!s.includes('://')) {
     if ((s.match(/:/g) || []).length > 1 && !s.includes('[') && !s.includes('/')) s = '[' + s + ']';
     s = 'https://' + s;
   }
   let u;
-  try { u = new URL(s); } catch { throw new Error(language==='ko'?'주소 형식이 올바르지 않아요.':'The address format is invalid.'); }
-  if (!/^https?:$/.test(u.protocol)) throw new Error(language==='ko'?'http, https 링크만 조회할 수 있어요.':'Only HTTP and HTTPS links are supported.');
+  try { u = new URL(s); } catch { throw P('주소 형식이 올바르지 않아요.', 'The address format is invalid.'); }
+  if (!/^https?:$/.test(u.protocol)) throw P('http, https 링크만 조회할 수 있어요.', 'Only HTTP and HTTPS links are supported.');
   const host = u.hostname.replace(/^\[|\]$/g, '');
   const isIP = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':');
   return { url: u.href, host, isIP };
@@ -165,7 +183,7 @@ function why(raw) {
 }
 
 function localTime(zone) {
-  try { return new Date().toLocaleString('ko-KR', { timeZone: zone }); } catch { return ''; }
+  try { const now = new Date(); return P(now.toLocaleString('ko-KR', { timeZone: zone }), now.toLocaleString('en-US', { timeZone: zone })); } catch { return ''; }
 }
 
 function probeLine(x, done) {
@@ -174,55 +192,56 @@ function probeLine(x, done) {
     const ms = res.timings && res.timings.total;
     return { text: res.statusCode + ' ' + (res.statusCodeName || ''), ms, state: res.statusCode < 400 ? 'ok' : 'bad' };
   }
-  if (res.status === 'in-progress') return { text: done ? 'No result' : (language==='ko'?'확인 중…':'Checking…') };
-  if (res.status === 'offline') return { text: language==='ko'?'측정 서버 오프라인':'Probe offline' };
+  if (res.status === 'in-progress') return { text: done ? 'No result' : (P('확인 중…', 'Checking…')) };
+  if (res.status === 'offline') return { text: P('측정 서버 오프라인', 'Probe offline') };
   return { text: why(res.rawOutput), state: 'bad' };
 }
 
 const HELP = {
-  'Could not resolve host': '주소를 찾지 못했어요. 오타가 있거나 없어진 도메인일 수 있어요.',
-  'Temporary DNS failure': '주소 찾기가 잠시 실패했어요. 조금 뒤 다시 해보세요.',
-  'Connection refused': '서버가 연결을 거절했어요. 서비스가 꺼졌거나 막혀 있을 수 있어요.',
-  'Connection reset by peer': '연결 중에 끊겼어요. 서버나 방화벽이 차단했을 수 있어요.',
-  'Network is unreachable': '서버가 있는 네트워크까지 갈 수 없어요.',
-  'No route to host': '서버까지 가는 길을 찾지 못했어요.',
-  'SSL certificate expired': '보안 인증서 기간이 지났어요.',
-  'SSL certificate name mismatch': '보안 인증서의 주소가 접속한 주소와 달라요.',
-  'Self-signed certificate': '공인되지 않은 자체 인증서예요. 주의하세요.',
-  'SSL certificate error': '보안 인증서에 문제가 있어요.',
-  'SSL handshake failed': '암호화 연결(HTTPS)을 맺지 못했어요.',
-  'Connection timed out': '기다려도 응답이 없어요. 서버가 꺼졌거나 차단됐을 수 있어요.',
-  'Private IP address not allowed': '내부망 주소라 밖에서는 확인할 수 없어요.'
+  'Could not resolve host': P('주소를 찾지 못했어요. 오타가 있거나 없어진 도메인일 수 있어요.', 'The address was not found. It may be mistyped or gone.'),
+  'Temporary DNS failure': P('주소 찾기가 잠시 실패했어요. 조금 뒤 다시 해보세요.', 'Address lookup failed temporarily. Try again shortly.'),
+  'Connection refused': P('서버가 연결을 거절했어요. 서비스가 꺼졌거나 막혀 있을 수 있어요.', 'The server refused the connection. It may be off or blocked.'),
+  'Connection reset by peer': P('연결 중에 끊겼어요. 서버나 방화벽이 차단했을 수 있어요.', 'The connection was cut. A server or firewall may have blocked it.'),
+  'Network is unreachable': P('서버가 있는 네트워크까지 갈 수 없어요.', 'The server network cannot be reached.'),
+  'No route to host': P('서버까지 가는 길을 찾지 못했어요.', 'No route to the server was found.'),
+  'SSL certificate expired': P('보안 인증서 기간이 지났어요.', 'The security certificate has expired.'),
+  'SSL certificate name mismatch': P('보안 인증서의 주소가 접속한 주소와 달라요.', 'The certificate does not match this address.'),
+  'Self-signed certificate': P('공인되지 않은 자체 인증서예요. 주의하세요.', 'The certificate is self-signed. Be careful.'),
+  'SSL certificate error': P('보안 인증서에 문제가 있어요.', 'There is a problem with the security certificate.'),
+  'SSL handshake failed': P('암호화 연결(HTTPS)을 맺지 못했어요.', 'A secure (HTTPS) connection could not be made.'),
+  'Connection timed out': P('기다려도 응답이 없어요. 서버가 꺼졌거나 차단됐을 수 있어요.', 'No response in time. The server may be off or blocked.'),
+  'Private IP address not allowed': P('내부망 주소라 밖에서는 확인할 수 없어요.', 'Private addresses cannot be checked from outside.')
 };
 const CODE_HELP = {
-  401: '로그인이 필요해요.',
-  403: '접근을 거부당했어요. 지역 차단이나 자동 접속 차단일 수 있어요.',
-  404: '페이지가 없어요.',
-  405: '서버가 이 확인 방식(HEAD)을 허용하지 않아요. 브라우저로는 열릴 수 있어요.',
-  429: '요청이 너무 많아 잠시 막혔어요.',
-  500: '서버 내부에서 오류가 났어요.',
-  502: '중간 서버가 잘못된 응답을 받았어요.',
-  503: '서버가 점검 중이거나 과부하 상태예요.',
-  504: '중간 서버가 응답을 기다리다 시간이 초과됐어요.'
+  401: P('로그인이 필요해요.', 'Login is required.'),
+  403: P('접근을 거부당했어요. 지역 차단이나 자동 접속 차단일 수 있어요.', 'Access denied. It may be a region or bot block.'),
+  404: P('페이지가 없어요.', 'The page does not exist.'),
+  405: P('서버가 이 확인 방식(HEAD)을 허용하지 않아요. 브라우저로는 열릴 수 있어요.', 'The server does not allow this check (HEAD). A browser may still open it.'),
+  429: P('요청이 너무 많아 잠시 막혔어요.', 'Too many requests, temporarily blocked.'),
+  500: P('서버 내부에서 오류가 났어요.', 'The server had an internal error.'),
+  502: P('중간 서버가 잘못된 응답을 받았어요.', 'A gateway got a bad response.'),
+  503: P('서버가 점검 중이거나 과부하 상태예요.', 'The server is under maintenance or overloaded.'),
+  504: P('중간 서버가 응답을 기다리다 시간이 초과됐어요.', 'A gateway timed out.')
 };
 
 function explain(text) {
   const code = parseInt(text, 10);
-  if (code) return CODE_HELP[code] || (code >= 500 ? '서버 쪽 오류예요.' : '서버가 요청을 받아주지 않았어요.');
-  return HELP[text] || '분류되지 않은 오류예요. 위의 영어 문구를 확인해 주세요.';
+  if (code) return CODE_HELP[code] || (code >= 500 ? P('서버 쪽 오류예요.', 'This is a server-side error.') : P('서버가 요청을 받아주지 않았어요.', 'The server did not accept the request.'));
+  return HELP[text] || P('분류되지 않은 오류예요. 위의 영어 문구를 확인해 주세요.', 'Unclassified error. See the message above.');
 }
 
 function el(tag, className, text) {
   const n = document.createElement(tag);
   if (className) n.className = className;
-  if (text != null) n.textContent = text;
+  if (text != null) set(n, text);
   return n;
 }
 
 function globeCard() {
   const box = el('section');
   const body = el('div');
-  box.append(el('h2', '', language==='ko' ? '나라별 접속 (' + Object.keys(COUNTRIES).length + '개국 · 최대 ' + Object.keys(COUNTRIES).length * PER_COUNTRY + '곳)' : 'Global checks (' + Object.keys(COUNTRIES).length + ' countries · up to ' + Object.keys(COUNTRIES).length * PER_COUNTRY + ' probes)'), body);
+  const total = Object.keys(COUNTRIES).length;
+  box.append(el('h2', '', P('나라별 접속 (' + total + '개국 · 최대 ' + total * PER_COUNTRY + '곳)', 'Global checks (' + total + ' countries · up to ' + total * PER_COUNTRY + ' probes)')), body);
   out.append(box);
   const message = text => { body.textContent = ''; body.append(el('p', 'note', text)); };
   const draw = (results, done) => {
@@ -231,11 +250,10 @@ function globeCard() {
     const list = el('div');
     const errors = new Map();
     for (const [code, names] of Object.entries(COUNTRIES)) {
-      const name = names[language==='en'?1:0];
-      const row = el('div', 'country');
-      row.append(el('div', 'name', flag(code) + ' ' + name));
+            const row = el('div', 'country');
+      row.append(el('div', 'name', P(flag(code) + ' ' + names[0], flag(code) + ' ' + names[1])));
       const found = results.filter(v => v.probe.country === code);
-      if (!found.length) row.append(el('div', 'note', done ? (language==='ko'?'측정 서버 없음':'No probe available') : (language==='ko'?'확인 중…':'Checking…')));
+      if (!found.length) row.append(el('div', 'note', done ? (P('측정 서버 없음', 'No probe available')) : (P('확인 중…', 'Checking…'))));
       for (const x of found) {
         const line = probeLine(x, done);
         count[line.state || 'etc']++;
@@ -254,14 +272,14 @@ function globeCard() {
       list.append(row);
     }
     const sum = el('div', 'sum');
-    sum.append(el('span', 'ok', (language==='ko'?'성공 ':'Success ') + count.ok), el('span', 'bad', (language==='ko'?'실패 ':'Failed ') + count.bad), el('span', 'note', (language==='ko'?'기타 ':'Other ') + count.etc));
+    sum.append(el('span', 'ok', P('성공 ' + count.ok, 'Success ' + count.ok)), el('span', 'bad', P('실패 ' + count.bad, 'Failed ' + count.bad)), el('span', 'note', P('기타 ' + count.etc, 'Other ' + count.etc)));
     body.append(sum, list);
     if (done && errors.size) {
       const why = el('div', 'country');
-      why.append(el('div', 'name', language==='ko'?'오류 원인':'Error summary'));
+      why.append(el('div', 'name', P('오류 원인', 'Error summary')));
       for (const [text, n] of errors) {
         const item = el('div', 'probe');
-        item.append(el('span', 'bad', text), el('span', 'time', n + '곳'), el('span', 'help', explain(text)));
+        item.append(el('span', 'bad', text), el('span', 'time', P(n + '곳', n + (n > 1 ? ' probes' : ' probe'))), el('span', 'help', explain(text)));
         why.append(item);
       }
       body.append(why);
@@ -287,7 +305,7 @@ async function world(url, view, stale) {
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (r.status === 429) { message('무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.'); return; }
+    if (r.status === 429) { message(P('무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.', 'Free usage limit reached. Please try again later.')); return; }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const { id } = await r.json();
     for (let i = 0; i < 30; i++) {
@@ -299,19 +317,19 @@ async function world(url, view, stale) {
       draw(m.results || [], done);
       if (done) return;
     }
-  } catch { if (!stale()) message('나라별 확인에 실패했어요.'); }
+  } catch { if (!stale()) message(P('나라별 확인에 실패했어요.', 'The global check failed.')); }
 }
 
 function card(title) {
   const s = document.createElement('section');
-  const h = document.createElement('h2'); h.textContent = title;
+  const h = document.createElement('h2'); set(h, title);
   const dl = document.createElement('dl');
   s.append(h, dl); out.append(s);
   return rows => {
     dl.textContent = '';
     for (const [k, v, state] of rows) {
       const dt = document.createElement('dt'), dd = document.createElement('dd');
-      dt.textContent = k; dd.textContent = v || '-';
+      set(dt, k); set(dd, v || '-');
       if (state) dd.className = state;
       dl.append(dt, dd);
     }
@@ -336,16 +354,16 @@ document.getElementById('f').addEventListener('submit', async e => {
   out.textContent = '';
   let t;
   try { t = parse(document.getElementById('q').value); }
-  catch (err) { card(language==='ko'?'확인해 주세요':'Please check')([[language==='ko'?'안내':'Notice', err.message]]); return; }
+  catch (err) { card(P('확인해 주세요', 'Please check'))([[P('안내', 'Notice'), err]]); return; }
 
-  const basic = card(language==='ko'?'기본':'Basic');
+  const basic = card(P('기본', 'Basic'));
   const dnsCard = card('DNS');
-  const geo = card(language==='ko'?'IP 정보':'IP information');
-  const http = card(language==='ko'?'내 기기에서 접속':'Connection from this device');
+  const geo = card(P('IP 정보', 'IP information'));
+  const http = card(P('내 기기에서 접속', 'Connection from this device'));
   const globe = globeCard();
-  basic([[language==='ko'?'호스트':'Host', t.host], [language==='ko'?'전체 주소':'Full URL', t.url]]);
-  [dnsCard, geo, http].forEach(c => c([[language==='ko'?'상태':'Status', language==='ko'?'조회 중…':'Looking up…']]));
-  globe.message(language==='ko'?'조회 중…':'Looking up…');
+  basic([[P('호스트', 'Host'), t.host], [P('전체 주소', 'Full URL'), t.url]]);
+  [dnsCard, geo, http].forEach(c => c([[P('상태', 'Status'), P('조회 중…', 'Looking up…')]]));
+  globe.message(P('조회 중…', 'Looking up…'));
 
   // 조회 결과 영역이 만들어진 뒤 자연스럽게 결과 위치로 이동
   requestAnimationFrame(() => {
@@ -356,8 +374,8 @@ document.getElementById('f').addEventListener('submit', async e => {
 
   const start = performance.now();
   fetch(t.url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
-    .then(() => http([[language==='ko'?'결과':'Result', language==='ko'?'응답 있음':'Response received', 'ok'], [language==='ko'?'걸린 시간':'Response time', Math.round(performance.now() - start) + ' ms']]))
-    .catch(() => http([[language==='ko'?'결과':'Result', language==='ko'?'확인 실패 (서버가 꺼졌거나 브라우저가 차단했을 수 있어요)':'Could not verify (the server may be offline or blocked by the browser)', 'bad']]));
+    .then(() => http([[P('결과', 'Result'), P('응답 있음', 'Response received'), 'ok'], [P('걸린 시간', 'Response time'), Math.round(performance.now() - start) + ' ms']]))
+    .catch(() => http([[P('결과', 'Result'), P('확인 실패 (서버가 꺼졌거나 브라우저가 차단했을 수 있어요)', 'Could not verify (the server may be offline or blocked by the browser)'), 'bad']]));
 
   let ip = t.isIP ? t.host : '';
   try {
@@ -371,17 +389,17 @@ document.getElementById('f').addEventListener('submit', async e => {
       dnsCard([['A (IPv4)', a.join('\n')], ['AAAA (IPv6)', aaaa.join('\n')]]);
       ip = a[0] || aaaa[0] || '';
     }
-  } catch { dnsCard([[language==='ko'?'상태':'Status', language==='ko'?'DNS 조회에 실패했어요.':'DNS lookup failed.']]); }
+  } catch { dnsCard([[P('상태', 'Status'), P('DNS 조회에 실패했어요.', 'DNS lookup failed.')]]); }
 
   if (me !== run) return;
-  if (!ip) { geo([[language==='ko'?'상태':'Status', language==='ko'?'IP를 찾지 못했어요.':'Could not find an IP address.']]); return; }
+  if (!ip) { geo([[P('상태', 'Status'), P('IP를 찾지 못했어요.', 'Could not find an IP address.')]]); return; }
   try {
     const g = await getJSON('https://ipwho.is/' + encodeURIComponent(ip));
     if (!g.success) throw new Error(g.message);
     const c = g.connection || {}, z = g.timezone || {};
-    geo([['IP', g.ip], [language==='ko'?'국가':'Country', g.country], [language==='ko'?'지역':'Region', g.region], [language==='ko'?'도시':'City', g.city], [language==='ko'?'우편번호':'Postal code', g.postal],
-      [language==='ko'?'시간대':'Timezone', z.id], [language==='ko'?'현지 시각':'Local time', localTime(z.id)], [language==='ko'?'통신사':'ISP', c.isp], [language==='ko'?'기관':'Organization', c.org], ['ASN', c.asn && 'AS' + c.asn]]);
-  } catch { geo([['IP', ip], [language==='ko'?'상태':'Status', language==='ko'?'위치 정보를 가져오지 못했어요.':'Could not retrieve location information.']]); }
+    geo([['IP', g.ip], [P('국가', 'Country'), g.country], [P('지역', 'Region'), g.region], [P('도시', 'City'), g.city], [P('우편번호', 'Postal code'), g.postal],
+      [P('시간대', 'Timezone'), z.id], [P('현지 시각', 'Local time'), localTime(z.id)], [P('통신사', 'ISP'), c.isp], [P('기관', 'Organization'), c.org], ['ASN', c.asn && 'AS' + c.asn]]);
+  } catch { geo([['IP', ip], [P('상태', 'Status'), P('위치 정보를 가져오지 못했어요.', 'Could not retrieve location information.')]]); }
 });
 </script>
 </body>
