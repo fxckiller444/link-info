@@ -33,6 +33,7 @@ section{box-shadow:0 2px 10px rgb(23 33 46 / .06)}
 .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sub)}
 .bar.ok{background:var(--ok)}
 .bar.bad{background:var(--bad)}
+.help{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -104,6 +105,39 @@ function probeLine(x, done) {
   return { text: why(res.rawOutput), state: 'bad' };
 }
 
+const HELP = {
+  'Could not resolve host': '주소를 찾지 못했어요. 오타가 있거나 없어진 도메인일 수 있어요.',
+  'Temporary DNS failure': '주소 찾기가 잠시 실패했어요. 조금 뒤 다시 해보세요.',
+  'Connection refused': '서버가 연결을 거절했어요. 서비스가 꺼졌거나 막혀 있을 수 있어요.',
+  'Connection reset by peer': '연결 중에 끊겼어요. 서버나 방화벽이 차단했을 수 있어요.',
+  'Network is unreachable': '서버가 있는 네트워크까지 갈 수 없어요.',
+  'No route to host': '서버까지 가는 길을 찾지 못했어요.',
+  'SSL certificate expired': '보안 인증서 기간이 지났어요.',
+  'SSL certificate name mismatch': '보안 인증서의 주소가 접속한 주소와 달라요.',
+  'Self-signed certificate': '공인되지 않은 자체 인증서예요. 주의하세요.',
+  'SSL certificate error': '보안 인증서에 문제가 있어요.',
+  'SSL handshake failed': '암호화 연결(HTTPS)을 맺지 못했어요.',
+  'Connection timed out': '기다려도 응답이 없어요. 서버가 꺼졌거나 차단됐을 수 있어요.',
+  'Private IP address not allowed': '내부망 주소라 밖에서는 확인할 수 없어요.'
+};
+const CODE_HELP = {
+  401: '로그인이 필요해요.',
+  403: '접근을 거부당했어요. 지역 차단이나 자동 접속 차단일 수 있어요.',
+  404: '페이지가 없어요.',
+  405: '서버가 이 확인 방식(HEAD)을 허용하지 않아요. 브라우저로는 열릴 수 있어요.',
+  429: '요청이 너무 많아 잠시 막혔어요.',
+  500: '서버 내부에서 오류가 났어요.',
+  502: '중간 서버가 잘못된 응답을 받았어요.',
+  503: '서버가 점검 중이거나 과부하 상태예요.',
+  504: '중간 서버가 응답을 기다리다 시간이 초과됐어요.'
+};
+
+function explain(text) {
+  const code = parseInt(text, 10);
+  if (code) return CODE_HELP[code] || (code >= 500 ? '서버 쪽 오류예요.' : '서버가 요청을 받아주지 않았어요.');
+  return HELP[text] || '분류되지 않은 오류예요. 위의 영어 문구를 확인해 주세요.';
+}
+
 function el(tag, className, text) {
   const n = document.createElement(tag);
   if (className) n.className = className;
@@ -121,6 +155,7 @@ function globeCard() {
     body.textContent = '';
     const count = { ok: 0, bad: 0, etc: 0 };
     const list = el('div');
+    const errors = new Map();
     for (const [code, name] of Object.entries(COUNTRIES)) {
       const row = el('div', 'country');
       row.append(el('div', 'name', flag(code) + ' ' + name));
@@ -129,6 +164,7 @@ function globeCard() {
       for (const x of found) {
         const line = probeLine(x, done);
         count[line.state || 'etc']++;
+        if (line.state === 'bad') errors.set(line.text, (errors.get(line.text) || 0) + 1);
         const probe = el('div', 'probe');
         probe.append(el('span', 'where', [x.probe.city, x.probe.network].filter(Boolean).join(' · ')),
           el('span', line.state || '', line.text),
@@ -145,6 +181,16 @@ function globeCard() {
     const sum = el('div', 'sum');
     sum.append(el('span', 'ok', '성공 ' + count.ok), el('span', 'bad', '실패 ' + count.bad), el('span', 'note', '기타 ' + count.etc));
     body.append(sum, list);
+    if (done && errors.size) {
+      const why = el('div', 'country');
+      why.append(el('div', 'name', '오류 원인'));
+      for (const [text, n] of errors) {
+        const item = el('div', 'probe');
+        item.append(el('span', 'bad', text), el('span', 'time', n + '곳'), el('span', 'help', explain(text)));
+        why.append(item);
+      }
+      body.append(why);
+    }
   };
   return { message, draw };
 }
