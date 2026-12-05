@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>링크 정보</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--fg:#17212e;--sub:#667385;--line:#d8dee7;--acc:#1857c4;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--fg:#e8edf4;--sub:#98a5b6;--line:#2d3946;--acc:#7aa9ff;color-scheme:dark}}
+:root{--bg:#f3f5f8;--card:#fff;--fg:#17212e;--sub:#667385;--line:#d8dee7;--acc:#1857c4;--ok:#0b5cd5;--bad:#c62828;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--fg:#e8edf4;--sub:#98a5b6;--line:#2d3946;--acc:#7aa9ff;--ok:#6ea8ff;--bad:#ff7b72;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
 main{max-width:560px;margin:auto;padding:24px 16px}
@@ -19,6 +19,8 @@ h2{font-size:14px;margin:0 0 6px;color:var(--acc)}
 dl{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;margin:0}
 dt{color:var(--sub)}
 dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -108,11 +110,11 @@ async function world(url, show, stale) {
         const res = x.result;
         if (res.status === 'finished') {
           const ms = res.timings && res.timings.total;
-          return [name, res.statusCode + ' ' + (res.statusCodeName || '') + (ms != null ? ' · ' + ms + ' ms' : '')];
+          return [name, res.statusCode + ' ' + (res.statusCodeName || '') + (ms != null ? ' · ' + ms + ' ms' : ''), res.statusCode < 400 ? 'ok' : 'bad'];
         }
         if (res.status === 'in-progress') return [name, done ? 'No result (still running)' : '확인 중…'];
         if (res.status === 'offline') return [name, '측정 서버 오프라인'];
-        return [name, why(res.rawOutput)];
+        return [name, why(res.rawOutput), 'bad'];
       }));
       if (done) return;
     }
@@ -126,9 +128,10 @@ function card(title) {
   s.append(h, dl); out.append(s);
   return rows => {
     dl.textContent = '';
-    for (const [k, v] of rows) {
+    for (const [k, v, state] of rows) {
       const dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = k; dd.textContent = v || '-';
+      if (state) dd.className = state;
       dl.append(dt, dd);
     }
   };
@@ -162,8 +165,8 @@ document.getElementById('f').addEventListener('submit', async e => {
 
   const start = performance.now();
   fetch(t.url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
-    .then(() => http([['결과', '응답 있음'], ['걸린 시간', Math.round(performance.now() - start) + ' ms']]))
-    .catch(() => http([['결과', '확인 실패 (서버가 꺼졌거나 브라우저가 차단했을 수 있어요)']]));
+    .then(() => http([['결과', '응답 있음', 'ok'], ['걸린 시간', Math.round(performance.now() - start) + ' ms']]))
+    .catch(() => http([['결과', '확인 실패 (서버가 꺼졌거나 브라우저가 차단했을 수 있어요)', 'bad']]));
 
   let ip = t.isIP ? t.host : '';
   try {
