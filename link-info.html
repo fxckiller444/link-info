@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>링크 정보</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--fg:#17212e;--sub:#667385;--line:#d8dee7;--acc:#1857c4;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151c;--card:#19212b;--fg:#e8edf4;--sub:#98a5b6;--line:#2d3946;--acc:#7aa9ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 12px}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+button{font-size:15px;padding:0 18px;border:0;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+h2{font-size:14px;margin:0 0 6px;color:var(--acc)}
+dl{display:grid;grid-template-columns:96px 1fr;gap:4px 8px;margin:0}
+dt{color:var(--sub)}
+dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<h1>링크 정보</h1>
+<form id="f">
+<input id="q" placeholder="링크, 도메인 또는 IP" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="링크, 도메인 또는 IP">
+<button>조회</button>
+</form>
+<div id="out" aria-live="polite"></div>
+</main>
+<script>
+const out = document.getElementById('out');
+let run = 0;
+
+function parse(text) {
+  let s = text.trim();
+  if (!s) throw new Error('링크를 입력해 주세요.');
+  if (!s.includes('://')) {
+    if ((s.match(/:/g) || []).length > 1 && !s.includes('[') && !s.includes('/')) s = '[' + s + ']';
+    s = 'https://' + s;
+  }
+  let u;
+  try { u = new URL(s); } catch { throw new Error('주소 형식이 올바르지 않아요.'); }
+  if (!/^https?:$/.test(u.protocol)) throw new Error('http, https 링크만 조회할 수 있어요.');
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  const isIP = /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(':');
+  return { url: u.href, host, isIP };
+}
+
+function card(title) {
+  const s = document.createElement('section');
+  const h = document.createElement('h2'); h.textContent = title;
+  const dl = document.createElement('dl');
+  s.append(h, dl); out.append(s);
+  return rows => {
+    dl.textContent = '';
+    for (const [k, v] of rows) {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v || '-';
+      dl.append(dt, dd);
+    }
+  };
+}
+
+async function getJSON(url) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function dns(name, type, code) {
+  const j = await getJSON('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type);
+  if (j.Status !== 0 && j.Status !== 3) throw new Error('DNS ' + j.Status);
+  return (j.Answer || []).filter(a => a.type === code).map(a => a.data);
+}
+
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const me = ++run;
+  out.textContent = '';
+  let t;
+  try { t = parse(document.getElementById('q').value); }
+  catch (err) { card('확인해 주세요')([['안내', err.message]]); return; }
+
+  const basic = card('기본'), dnsCard = card('DNS'), geo = card('IP 정보'), http = card('접속 확인');
+  basic([['호스트', t.host], ['전체 주소', t.url]]);
+  [dnsCard, geo, http].forEach(c => c([['상태', '조회 중…']]));
+
+  const start = performance.now();
+  fetch(t.url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    .then(() => http([['결과', '응답 있음'], ['걸린 시간', Math.round(performance.now() - start) + ' ms']]))
+    .catch(() => http([['결과', '확인 실패 (서버가 꺼졌거나 브라우저가 차단했을 수 있어요)']]));
+
+  let ip = t.isIP ? t.host : '';
+  try {
+    if (t.isIP) {
+      const ptr = ip.includes(':') ? [] : await dns(ip.split('.').reverse().join('.') + '.in-addr.arpa', 'PTR', 12);
+      if (me !== run) return;
+      dnsCard([['PTR', ptr.join('\n')]]);
+    } else {
+      const [a, aaaa] = await Promise.all([dns(t.host, 'A', 1), dns(t.host, 'AAAA', 28)]);
+      if (me !== run) return;
+      dnsCard([['A (IPv4)', a.join('\n')], ['AAAA (IPv6)', aaaa.join('\n')]]);
+      ip = a[0] || aaaa[0] || '';
+    }
+  } catch { dnsCard([['상태', 'DNS 조회에 실패했어요.']]); }
+
+  if (me !== run) return;
+  if (!ip) { geo([['상태', 'IP를 찾지 못했어요.']]); return; }
+  try {
+    const g = await getJSON('https://ipwho.is/' + encodeURIComponent(ip));
+    if (!g.success) throw new Error(g.message);
+    const c = g.connection || {}, z = g.timezone || {};
+    geo([['IP', g.ip], ['국가', g.country], ['지역', g.region], ['도시', g.city], ['우편번호', g.postal],
+      ['시간대', z.id], ['현지 시각', z.current_time], ['통신사', c.isp], ['기관', c.org], ['ASN', c.asn && 'AS' + c.asn]]);
+  } catch { geo([['IP', ip], ['상태', '위치 정보를 가져오지 못했어요.']]); }
+});
+</script>
+</body>
+</html>
