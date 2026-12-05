@@ -4,89 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>링크 정보</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
 <style>
-:root{--bg:#000;--card:#0b0d12;--fg:#f2f5fb;--sub:#8b94a7;--line:#1c212c;--acc:#5b8cff;--acc2:#36e0ff;--ok:#4da3ff;--bad:#ff5d6c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:dark}
+:root{--bg:#030200;--card:#0b0802;--fg:#ffe3a3;--sub:#c99a3a;--line:#4a3500;--acc:#ffb000;--ok:#6db3ff;--bad:#ff6b6b;--mono:'Share Tech Mono','IBM Plex Sans KR',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif;word-break:keep-all}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 38% at 50% 0,rgb(70 110 255 / .24),transparent 70%),linear-gradient(rgb(255 255 255 / .035) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgb(255 255 255 / .035) 1px,transparent 1px) 0 0/32px 100%;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-main{position:relative;max-width:760px;margin:auto;padding:24px 18px 44px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:9px;font:700 12px var(--mono);letter-spacing:.18em}
-.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-size:16px}
-.lang{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-button{font-family:inherit;cursor:pointer}
-.lang button{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:650;padding:6px 11px;border-radius:999px}
-.lang button.active{background:var(--fg);color:#000}
-.hero{text-align:center;margin-bottom:24px}
-.orbit{position:relative;width:132px;height:132px;margin:0 auto 18px}
-.orbit i{position:absolute;inset:0;border:1px solid rgb(91 140 255 / .35);border-radius:50%}
-.orbit i:nth-child(2){inset:0 34px;border-color:rgb(54 224 255 / .45)}
-.orbit i:nth-child(3){inset:34px 0;border-color:rgb(54 224 255 / .45)}
-.orbit b{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 70%,rgb(54 224 255 / .45));animation:spin 4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.eyebrow{font:700 11px var(--mono);letter-spacing:.2em;color:var(--acc2);margin-bottom:8px}
-h1{font-size:clamp(36px,11vw,54px);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px;font-weight:850;background:linear-gradient(100deg,#fff 20%,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle{margin:0 auto;color:var(--sub);font-size:14px;max-width:430px}
-.search-panel{padding:1px;border-radius:18px;background:linear-gradient(120deg,var(--acc),var(--line) 45%,var(--acc2));box-shadow:0 0 38px rgb(91 140 255 / .22)}
-.search-panel form,.examples{background:var(--card);padding:12px}
-form{display:flex;gap:8px;border-radius:17px 17px 0 0}
-input{flex:1;min-width:0;font:16px var(--mono);padding:14px;border:1px solid var(--line);border-radius:11px;background:#000;color:var(--fg);outline:none}
-input:focus{border-color:var(--acc2)}
-.search-btn{font-size:15px;padding:0 20px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#000;font-weight:800;white-space:nowrap}
-.examples{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-top:0;border-radius:0 0 17px 17px}
+body{margin:0;background-color:var(--bg);background-image:repeating-linear-gradient(0deg,rgb(255 176 0 / .055) 0 1px,transparent 1px 4px);color:var(--fg);font:15px/1.55 var(--mono);word-break:keep-all}
+main{max-width:720px;margin:auto;padding:18px 16px 44px}
+button,input{font-family:var(--mono);border-radius:0}
+button{cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed var(--sub);padding-bottom:10px;margin-bottom:18px;color:var(--acc)}
+.lang{display:flex;gap:4px}
+.lang button{background:none;border:1px solid var(--line);color:var(--sub);font-size:12px;padding:4px 9px}
+.lang button.active{background:var(--acc);border-color:var(--acc);color:#000}
+.logo{margin:0 0 10px;color:var(--acc);font:clamp(12px,4vw,18px)/1.15 'Share Tech Mono',ui-monospace,monospace;text-shadow:0 0 12px rgb(255 176 0 / .7);overflow:hidden}
+h1{font-size:26px;margin:0 0 4px;color:var(--acc);font-weight:700}
+h1:before{content:"> "}
+.subtitle{margin:0;color:var(--sub);font-size:13px}
+.boot{color:var(--sub);font-size:13px;line-height:1.7;margin:14px 0}
+.cursor{color:var(--acc);animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.search-panel{border:1px solid var(--acc);box-shadow:0 0 18px rgb(255 176 0 / .35);background:var(--card);padding:12px}
+.target{color:var(--acc);margin-bottom:6px}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.prompt{color:var(--acc)}
+input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);color:#fff2cc;font-size:17px;padding:8px 2px;outline:none}
+input:focus{border-bottom-color:var(--acc)}
+.search-btn{flex:1 0 100%;height:48px;border:0;background:var(--acc);color:#000;font-size:16px;font-weight:700;letter-spacing:.15em}
+.examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .examples-label{font-size:12px;color:var(--sub)}
-.chip{border:1px solid var(--line);background:#000;color:var(--sub);border-radius:999px;padding:5px 10px;font:12px var(--mono)}
-.chip:hover{border-color:var(--acc2);color:var(--acc2)}
-button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
-.section-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:32px 2px 12px}
-.section-head h2{font-size:16px;margin:0}.section-head p{font-size:11px;color:var(--sub);margin:0}
-.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.feature,.how,section{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.feature{padding:15px;background-image:linear-gradient(160deg,rgb(91 140 255 / .13),transparent 55%)}
-.feature-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:1px solid rgb(54 224 255 / .35);color:var(--acc2);font-size:18px;margin-bottom:12px}
-.feature h3{font-size:14px;margin:0 0 4px}.feature p{font-size:12px;color:var(--sub);margin:0}
-.how{padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.step{display:flex;gap:10px}.step-num{flex:0 0 auto;color:var(--acc2);font:700 13px var(--mono)}
+.chip{background:none;border:1px dashed var(--line);color:var(--sub);font-size:12px;padding:4px 8px}
+.chip:hover{color:var(--acc);border-color:var(--acc)}
+.section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:4px;margin:30px 0 10px}
+.section-head h2{font-size:15px;margin:0;color:var(--acc)}.section-head h2:before{content:"## "}
+.section-head p{margin:0;font-size:11px;color:var(--sub)}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.feature,.how,section{border:1px solid var(--line);background:var(--card)}
+.feature{padding:12px}.feature-icon{color:var(--acc);font-size:20px;margin-bottom:6px}
+.feature h3{font-size:13px;margin:0 0 4px}.feature p{font-size:12px;color:var(--sub);margin:0}
+.how{display:grid;gap:12px;padding:14px}
+.step{display:flex;gap:10px}.step-num{color:var(--acc)}
 .step strong{display:block;font-size:13px}.step span:not(.step-num){display:block;font-size:12px;color:var(--sub)}
-.disclaimer{margin:14px 2px 0;color:var(--sub);font-size:11px}
-footer{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--sub);font-size:11px}
-#out{scroll-margin-top:14px}
-section{padding:15px;margin-top:12px}
-section h2{font-size:13px;margin:0 0 10px;color:var(--acc2);letter-spacing:.04em}
-dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:7px 10px;margin:0;font-size:13px}
-dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line;font-family:var(--mono)}
-.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px;text-align:center;font-size:14px}
-.sum span{padding:10px 4px;border:1px solid var(--line);border-radius:11px;background:#000}
-.note{color:var(--sub);margin:0;font-size:12px}
-.country{border-top:1px solid var(--line);padding:11px 0}.name{font-weight:700;margin-bottom:4px;font-size:13px}
-.probe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin-top:6px;overflow-wrap:anywhere;font:12px var(--mono)}
+.disclaimer{color:var(--sub);font-size:11px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:28px;border-top:1px dashed var(--sub);padding-top:12px;font-size:11px;color:var(--sub)}
+#out{scroll-margin-top:12px}
+section{margin-top:12px;padding:12px;border-left:3px solid var(--acc)}
+section h2{font-size:14px;margin:0 0 8px;color:var(--acc)}section h2:before{content:"[+] "}
+dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 8px;margin:0;font-size:13px}
+dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.sum{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:10px}
+.note{margin:0;color:var(--sub);font-size:12px}
+.country{border-top:1px dashed var(--line);padding:9px 0}.name{font-size:13px;margin-bottom:2px}
+.probe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin-top:5px;font-size:12px;overflow-wrap:anywhere}
 .where{grid-column:1/-1;color:var(--sub);font-size:11px}.time{color:var(--sub);text-align:right}
-.bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sub)}.bar.ok{background:linear-gradient(90deg,var(--acc),var(--acc2))}.bar.bad{background:var(--bad)}
-.help{grid-column:1/-1;font-family:system-ui,sans-serif}
-@media(max-width:520px){.how{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.orbit b{animation:none}}
+.bar{grid-column:1/-1;height:6px;background:var(--sub);-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 9px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 9px)}
+.bar.ok{background:var(--ok)}.bar.bad{background:var(--bad)}
+.help{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style>
 </head>
 <body>
 <main>
   <div class="topbar">
-    <div class="brand"><span class="brand-mark">⌁</span><span>LINK INFO</span></div>
+    <div class="brand">root@linkinfo:~#</div>
     <div class="lang" aria-label="Language selector">
       <button type="button" id="koBtn" class="active" aria-pressed="true">한국어</button>
       <button type="button" id="enBtn" aria-pressed="false">English</button>
     </div>
   </div>
   <header class="hero">
-    <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-    <div class="eyebrow" data-i18n="eyebrow">LINK & NETWORK TOOL</div>
+    <pre class="logo" role="img" aria-label="LINK TRACER">█    ███ █  █ █  █
+█     █  ██ █ █ █
+█     █  █ ██ ██
+█     █  █  █ █ █
+████ ███ █  █ █  █   _TRACER</pre>
     <h1 data-i18n="title">링크 정보</h1>
     <p class="subtitle" data-i18n="subtitle">링크 하나로 도메인, IP, DNS와 전 세계 접속 상태를 간편하게 확인하세요.</p>
+    <p class="boot" aria-hidden="true">&gt; booting modules ...... done<br>&gt; probes online ........ 23<br>&gt; awaiting target<span class="cursor">█</span></p>
   </header>
   <div class="search-panel">
-    <form id="f">
+    <div class="target" aria-hidden="true">┌─[ TARGET ]</div>
+    <form id="f"><span class="prompt" aria-hidden="true">└─$</span>
       <input id="q" placeholder="링크, 도메인 또는 IP" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="링크, 도메인 또는 IP">
-      <button class="search-btn" id="searchBtn" type="submit">조회</button>
+      <button class="search-btn" id="searchBtn" type="submit">▶ TRACE 조회</button>
     </form>
     <div class="examples"><span class="examples-label" data-i18n="try">빠른 입력</span>
       <button class="chip" type="button" data-example="example.com">example.com</button>
@@ -114,7 +115,7 @@ dt{color:var(--sub)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line;font
 <script>
 const out = document.getElementById('out');
 let run = 0;
-const I18N = {"ko": {"eyebrow": "LINK & NETWORK TOOL", "title": "링크 정보", "subtitle": "링크 하나로 도메인, IP, DNS와 전 세계 접속 상태를 간편하게 확인하세요.", "try": "빠른 입력", "placeholder": "링크, 도메인 또는 IP", "search": "조회", "featuresTitle": "무엇을 확인할 수 있나요?", "featuresSub": "한 번의 조회로 확인", "f1t": "도메인 및 DNS", "f1d": "도메인의 IPv4, IPv6 주소와 DNS 레코드를 확인합니다.", "f2t": "IP 위치 정보", "f2d": "IP의 국가, 지역, 시간대와 네트워크 정보를 살펴봅니다.", "f3t": "글로벌 접속 테스트", "f3d": "여러 국가의 측정 지점에서 사이트 응답 상태를 확인합니다.", "f4t": "응답 시간 확인", "f4d": "내 기기와 해외 측정 지점의 응답 시간을 비교합니다.", "howTitle": "간단한 사용 방법", "howSub": "3단계로 끝", "s1t": "주소 입력", "s1d": "URL, 도메인 또는 IP를 입력하세요.", "s2t": "조회 시작", "s2d": "조회 버튼을 눌러 분석을 시작하세요.", "s3t": "결과 확인", "s3d": "DNS, IP 정보와 접속 결과를 확인하세요.", "disclaimer": "※ 조회 결과는 외부 공개 API 및 측정 서버를 통해 제공되며, 실제 사용자 환경이나 접속 가능 여부와 다를 수 있습니다.", "footer": "간편한 링크 및 네트워크 정보 도구"}, "en": {"eyebrow": "LINK & NETWORK TOOL", "title": "Link Information", "subtitle": "Check domain, IP, DNS records, and global connectivity with a single lookup.", "try": "Try an example", "placeholder": "Link, domain, or IP address", "search": "Lookup", "featuresTitle": "What can you check?", "featuresSub": "All in one lookup", "f1t": "Domain & DNS", "f1d": "Check a domain’s IPv4, IPv6 addresses, and DNS records.", "f2t": "IP geolocation", "f2d": "View an IP’s country, region, timezone, and network details.", "f3t": "Global connectivity", "f3d": "Check website response from measurement points around the world.", "f4t": "Response time", "f4d": "Compare response times from your device and global probes.", "howTitle": "How it works", "howSub": "Three simple steps", "s1t": "Enter an address", "s1d": "Type a URL, domain, or IP address.", "s2t": "Start lookup", "s2d": "Press Lookup to start the checks.", "s3t": "View the results", "s3d": "Review DNS, IP details, and connectivity results.", "disclaimer": "※ Results are provided by external public APIs and measurement servers. They may differ from your actual network or browsing experience.", "footer": "A simple link and network information tool"}};
+const I18N = {"ko": {"eyebrow": "LINK & NETWORK TOOL", "title": "링크 정보", "subtitle": "링크 하나로 도메인, IP, DNS와 전 세계 접속 상태를 간편하게 확인하세요.", "try": "빠른 입력", "placeholder": "링크, 도메인 또는 IP", "search": "▶ TRACE 조회", "featuresTitle": "무엇을 확인할 수 있나요?", "featuresSub": "한 번의 조회로 확인", "f1t": "도메인 및 DNS", "f1d": "도메인의 IPv4, IPv6 주소와 DNS 레코드를 확인합니다.", "f2t": "IP 위치 정보", "f2d": "IP의 국가, 지역, 시간대와 네트워크 정보를 살펴봅니다.", "f3t": "글로벌 접속 테스트", "f3d": "여러 국가의 측정 지점에서 사이트 응답 상태를 확인합니다.", "f4t": "응답 시간 확인", "f4d": "내 기기와 해외 측정 지점의 응답 시간을 비교합니다.", "howTitle": "간단한 사용 방법", "howSub": "3단계로 끝", "s1t": "주소 입력", "s1d": "URL, 도메인 또는 IP를 입력하세요.", "s2t": "조회 시작", "s2d": "조회 버튼을 눌러 분석을 시작하세요.", "s3t": "결과 확인", "s3d": "DNS, IP 정보와 접속 결과를 확인하세요.", "disclaimer": "※ 조회 결과는 외부 공개 API 및 측정 서버를 통해 제공되며, 실제 사용자 환경이나 접속 가능 여부와 다를 수 있습니다.", "footer": "간편한 링크 및 네트워크 정보 도구"}, "en": {"eyebrow": "LINK & NETWORK TOOL", "title": "Link Information", "subtitle": "Check domain, IP, DNS records, and global connectivity with a single lookup.", "try": "Try an example", "placeholder": "Link, domain, or IP address", "search": "▶ TRACE", "featuresTitle": "What can you check?", "featuresSub": "All in one lookup", "f1t": "Domain & DNS", "f1d": "Check a domain’s IPv4, IPv6 addresses, and DNS records.", "f2t": "IP geolocation", "f2d": "View an IP’s country, region, timezone, and network details.", "f3t": "Global connectivity", "f3d": "Check website response from measurement points around the world.", "f4t": "Response time", "f4d": "Compare response times from your device and global probes.", "howTitle": "How it works", "howSub": "Three simple steps", "s1t": "Enter an address", "s1d": "Type a URL, domain, or IP address.", "s2t": "Start lookup", "s2d": "Press Lookup to start the checks.", "s3t": "View the results", "s3d": "Review DNS, IP details, and connectivity results.", "disclaimer": "※ Results are provided by external public APIs and measurement servers. They may differ from your actual network or browsing experience.", "footer": "A simple link and network information tool"}};
 let language = 'ko';
 try { if (localStorage.getItem('linkInfoLanguage') === 'en') language = 'en'; } catch {}
 const P = (ko, en) => ({ ko, en });
