@@ -49,6 +49,54 @@ function parse(text) {
   return { url: u.href, host, isIP };
 }
 
+const COUNTRIES = { KR:'한국', JP:'일본', SG:'싱가포르', IN:'인도', AU:'호주', US:'미국', BR:'브라질', GB:'영국', DE:'독일', RU:'러시아' };
+
+function localTime(zone) {
+  try { return new Date().toLocaleString('ko-KR', { timeZone: zone }); } catch { return ''; }
+}
+
+async function world(url, show, stale) {
+  const u = new URL(url);
+  const options = { protocol: u.protocol === 'http:' ? 'HTTP' : 'HTTPS', request: { method: 'HEAD', path: u.pathname } };
+  if (u.port) options.port = Number(u.port);
+  try {
+    const r = await fetch('https://api.globalping.io/v1/measurements', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        type: 'http',
+        target: u.hostname.replace(/^\[|\]$/g, ''),
+        locations: Object.keys(COUNTRIES).map(country => ({ country, limit: 1 })),
+        measurementOptions: options
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (r.status === 429) { show([['상태', '무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.']]); return; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const { id } = await r.json();
+    for (let i = 0; i < 30; i++) {
+      await new Promise(done => setTimeout(done, 1000));
+      if (stale()) return;
+      const m = await getJSON('https://api.globalping.io/v1/measurements/' + encodeURIComponent(id));
+      if (stale()) return;
+      const done = m.status !== 'in-progress';
+      show(Object.entries(COUNTRIES).map(([code, name]) => {
+        const x = (m.results || []).find(v => v.probe.country === code);
+        if (!x) return [name, done ? '측정 서버 없음' : '확인 중…'];
+        const res = x.result;
+        if (res.status === 'finished') {
+          const ms = res.timings && res.timings.total;
+          return [name, 'HTTP ' + res.statusCode + (ms != null ? ' · ' + ms + ' ms' : '')];
+        }
+        if (res.status === 'in-progress') return [name, done ? '시간 초과' : '확인 중…'];
+        if (res.status === 'offline') return [name, '측정 서버 오프라인'];
+        return [name, '접속 실패'];
+      }));
+      if (done) return;
+    }
+  } catch { if (!stale()) show([['상태', '나라별 확인에 실패했어요.']]); }
+}
+
 function card(title) {
   const s = document.createElement('section');
   const h = document.createElement('h2'); h.textContent = title;
@@ -84,9 +132,11 @@ document.getElementById('f').addEventListener('submit', async e => {
   try { t = parse(document.getElementById('q').value); }
   catch (err) { card('확인해 주세요')([['안내', err.message]]); return; }
 
-  const basic = card('기본'), dnsCard = card('DNS'), geo = card('IP 정보'), http = card('접속 확인');
+  const basic = card('기본'), dnsCard = card('DNS'), geo = card('IP 정보'), http = card('내 기기에서 접속'), globe = card('나라별 접속 (10개국)');
   basic([['호스트', t.host], ['전체 주소', t.url]]);
-  [dnsCard, geo, http].forEach(c => c([['상태', '조회 중…']]));
+  [dnsCard, geo, http, globe].forEach(c => c([['상태', '조회 중…']]));
+
+  world(t.url, globe, () => me !== run);
 
   const start = performance.now();
   fetch(t.url, { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(8000) })
@@ -114,7 +164,7 @@ document.getElementById('f').addEventListener('submit', async e => {
     if (!g.success) throw new Error(g.message);
     const c = g.connection || {}, z = g.timezone || {};
     geo([['IP', g.ip], ['국가', g.country], ['지역', g.region], ['도시', g.city], ['우편번호', g.postal],
-      ['시간대', z.id], ['현지 시각', z.current_time], ['통신사', c.isp], ['기관', c.org], ['ASN', c.asn && 'AS' + c.asn]]);
+      ['시간대', z.id], ['현지 시각', localTime(z.id)], ['통신사', c.isp], ['기관', c.org], ['ASN', c.asn && 'AS' + c.asn]]);
   } catch { geo([['IP', ip], ['상태', '위치 정보를 가져오지 못했어요.']]); }
 });
 </script>
