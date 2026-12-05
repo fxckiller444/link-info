@@ -51,6 +51,28 @@ function parse(text) {
 
 const COUNTRIES = { KR:'한국', JP:'일본', SG:'싱가포르', IN:'인도', AU:'호주', US:'미국', BR:'브라질', GB:'영국', DE:'독일', RU:'러시아' };
 
+const REASONS = [
+  [/ENOTFOUND|ENODATA|NXDOMAIN/i, 'Could not resolve host'],
+  [/EAI_AGAIN|SERVFAIL/i, 'Temporary DNS failure'],
+  [/ECONNREFUSED/i, 'Connection refused'],
+  [/ECONNRESET|socket hang up/i, 'Connection reset by peer'],
+  [/ENETUNREACH/i, 'Network is unreachable'],
+  [/EHOSTUNREACH/i, 'No route to host'],
+  [/CERT_HAS_EXPIRED|certificate has expired/i, 'SSL certificate expired'],
+  [/ALTNAME|altnames/i, 'SSL certificate name mismatch'],
+  [/SELF_SIGNED|self.signed/i, 'Self-signed certificate'],
+  [/certificate|CERT_/i, 'SSL certificate error'],
+  [/SSL|TLS|EPROTO|handshake/i, 'SSL handshake failed'],
+  [/ETIMEDOUT|timed? ?out|timeout/i, 'Connection timed out'],
+  [/private IP/i, 'Private IP address not allowed']
+];
+
+function why(raw) {
+  const text = String(raw || '').trim();
+  const hit = REASONS.find(r => r[0].test(text));
+  return hit ? hit[1] : text.split('\n')[0].slice(0, 120) || 'Connection failed';
+}
+
 function localTime(zone) {
   try { return new Date().toLocaleString('ko-KR', { timeZone: zone }); } catch { return ''; }
 }
@@ -86,11 +108,11 @@ async function world(url, show, stale) {
         const res = x.result;
         if (res.status === 'finished') {
           const ms = res.timings && res.timings.total;
-          return [name, 'HTTP ' + res.statusCode + (ms != null ? ' · ' + ms + ' ms' : '')];
+          return [name, res.statusCode + ' ' + (res.statusCodeName || '') + (ms != null ? ' · ' + ms + ' ms' : '')];
         }
-        if (res.status === 'in-progress') return [name, done ? '시간 초과' : '확인 중…'];
+        if (res.status === 'in-progress') return [name, done ? 'No result (still running)' : '확인 중…'];
         if (res.status === 'offline') return [name, '측정 서버 오프라인'];
-        return [name, '접속 실패'];
+        return [name, why(res.rawOutput)];
       }));
       if (done) return;
     }
