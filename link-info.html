@@ -45,6 +45,7 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(-
 .step strong{display:block;font-size:12px;margin-bottom:2px}
 .step span{display:block;font-size:11px;color:var(--sub);line-height:1.4}
 .disclaimer{margin:14px 2px 0;color:var(--sub);font-size:11px;line-height:1.5}
+#out{scroll-margin-top:14px}
 footer{margin-top:30px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--sub);font-size:11px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:12px;box-shadow:0 2px 10px rgb(23 33 46 / .045)}
 section h2{font-size:14px;margin:0 0 7px;color:var(--acc)}
@@ -345,6 +346,11 @@ document.getElementById('f').addEventListener('submit', async e => {
   basic([[language==='ko'?'호스트':'Host', t.host], [language==='ko'?'전체 주소':'Full URL', t.url]]);
   [dnsCard, geo, http].forEach(c => c([[language==='ko'?'상태':'Status', language==='ko'?'조회 중…':'Looking up…']]));
   globe.message(language==='ko'?'조회 중…':'Looking up…');
+
+  // 조회 결과 영역이 만들어진 뒤 자연스럽게 결과 위치로 이동
+  requestAnimationFrame(() => {
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   world(t.url, globe, () => me !== run);
 
