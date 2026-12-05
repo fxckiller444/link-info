@@ -21,6 +21,18 @@ dt{color:var(--sub)}
 dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .ok{color:var(--ok);font-weight:600}
 .bad{color:var(--bad);font-weight:600}
+section{box-shadow:0 2px 10px rgb(23 33 46 / .06)}
+.sum{display:flex;gap:14px;padding:4px 0 10px}
+.note{color:var(--sub);margin:0}
+.country{border-top:1px solid var(--line);padding:10px 0}
+.name{font-weight:700;margin-bottom:4px}
+.probe{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin-top:6px;overflow-wrap:anywhere}
+.probe>span{min-width:0}
+.where{grid-column:1/-1;color:var(--sub);font-size:12px}
+.time{font-variant-numeric:tabular-nums;color:var(--sub);text-align:right}
+.bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sub)}
+.bar.ok{background:var(--ok)}
+.bar.bad{background:var(--bad)}
 </style>
 </head>
 <body>
@@ -51,7 +63,9 @@ function parse(text) {
   return { url: u.href, host, isIP };
 }
 
-const COUNTRIES = { KR:'한국', JP:'일본', SG:'싱가포르', IN:'인도', AU:'호주', US:'미국', BR:'브라질', GB:'영국', DE:'독일', RU:'러시아' };
+const COUNTRIES = { KR:'한국', JP:'일본', CN:'중국', HK:'홍콩', TW:'대만', SG:'싱가포르', ID:'인도네시아', IN:'인도', AE:'아랍에미리트', AU:'호주', ZA:'남아공', GB:'영국', FR:'프랑스', DE:'독일', NL:'네덜란드', PL:'폴란드', IT:'이탈리아', ES:'스페인', RU:'러시아', US:'미국', CA:'캐나다', MX:'멕시코', BR:'브라질' };
+const PER_COUNTRY = 1;
+const flag = code => String.fromCodePoint(...[...code].map(c => 127397 + c.charCodeAt(0)));
 
 const REASONS = [
   [/ENOTFOUND|ENODATA|NXDOMAIN/i, 'Could not resolve host'],
@@ -79,7 +93,64 @@ function localTime(zone) {
   try { return new Date().toLocaleString('ko-KR', { timeZone: zone }); } catch { return ''; }
 }
 
-async function world(url, show, stale) {
+function probeLine(x, done) {
+  const res = x.result;
+  if (res.status === 'finished') {
+    const ms = res.timings && res.timings.total;
+    return { text: res.statusCode + ' ' + (res.statusCodeName || ''), ms, state: res.statusCode < 400 ? 'ok' : 'bad' };
+  }
+  if (res.status === 'in-progress') return { text: done ? 'No result' : '확인 중…' };
+  if (res.status === 'offline') return { text: '측정 서버 오프라인' };
+  return { text: why(res.rawOutput), state: 'bad' };
+}
+
+function el(tag, className, text) {
+  const n = document.createElement(tag);
+  if (className) n.className = className;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function globeCard() {
+  const box = el('section');
+  const body = el('div');
+  box.append(el('h2', '', '나라별 접속 (' + Object.keys(COUNTRIES).length + '개국 · 최대 ' + Object.keys(COUNTRIES).length * PER_COUNTRY + '곳)'), body);
+  out.append(box);
+  const message = text => { body.textContent = ''; body.append(el('p', 'note', text)); };
+  const draw = (results, done) => {
+    body.textContent = '';
+    const count = { ok: 0, bad: 0, etc: 0 };
+    const list = el('div');
+    for (const [code, name] of Object.entries(COUNTRIES)) {
+      const row = el('div', 'country');
+      row.append(el('div', 'name', flag(code) + ' ' + name));
+      const found = results.filter(v => v.probe.country === code);
+      if (!found.length) row.append(el('div', 'note', done ? '측정 서버 없음' : '확인 중…'));
+      for (const x of found) {
+        const line = probeLine(x, done);
+        count[line.state || 'etc']++;
+        const probe = el('div', 'probe');
+        probe.append(el('span', 'where', [x.probe.city, x.probe.network].filter(Boolean).join(' · ')),
+          el('span', line.state || '', line.text),
+          el('span', 'time', line.ms != null ? line.ms + ' ms' : ''));
+        if (line.ms != null) {
+          const bar = el('i', 'bar ' + (line.state || ''));
+          bar.style.width = Math.max(2, Math.min(100, line.ms / 20)) + '%';
+          probe.append(bar);
+        }
+        row.append(probe);
+      }
+      list.append(row);
+    }
+    const sum = el('div', 'sum');
+    sum.append(el('span', 'ok', '성공 ' + count.ok), el('span', 'bad', '실패 ' + count.bad), el('span', 'note', '기타 ' + count.etc));
+    body.append(sum, list);
+  };
+  return { message, draw };
+}
+
+async function world(url, view, stale) {
+  const { message, draw } = view;
   const u = new URL(url);
   const options = { protocol: u.protocol === 'http:' ? 'HTTP' : 'HTTPS', request: { method: 'HEAD', path: u.pathname } };
   if (u.port) options.port = Number(u.port);
@@ -90,12 +161,12 @@ async function world(url, show, stale) {
       body: JSON.stringify({
         type: 'http',
         target: u.hostname.replace(/^\[|\]$/g, ''),
-        locations: Object.keys(COUNTRIES).map(country => ({ country, limit: 1 })),
+        locations: Object.keys(COUNTRIES).map(country => ({ country, limit: PER_COUNTRY })),
         measurementOptions: options
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (r.status === 429) { show([['상태', '무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.']]); return; }
+    if (r.status === 429) { message('무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.'); return; }
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const { id } = await r.json();
     for (let i = 0; i < 30; i++) {
@@ -104,21 +175,10 @@ async function world(url, show, stale) {
       const m = await getJSON('https://api.globalping.io/v1/measurements/' + encodeURIComponent(id));
       if (stale()) return;
       const done = m.status !== 'in-progress';
-      show(Object.entries(COUNTRIES).map(([code, name]) => {
-        const x = (m.results || []).find(v => v.probe.country === code);
-        if (!x) return [name, done ? '측정 서버 없음' : '확인 중…'];
-        const res = x.result;
-        if (res.status === 'finished') {
-          const ms = res.timings && res.timings.total;
-          return [name, res.statusCode + ' ' + (res.statusCodeName || '') + (ms != null ? ' · ' + ms + ' ms' : ''), res.statusCode < 400 ? 'ok' : 'bad'];
-        }
-        if (res.status === 'in-progress') return [name, done ? 'No result (still running)' : '확인 중…'];
-        if (res.status === 'offline') return [name, '측정 서버 오프라인'];
-        return [name, why(res.rawOutput), 'bad'];
-      }));
+      draw(m.results || [], done);
       if (done) return;
     }
-  } catch { if (!stale()) show([['상태', '나라별 확인에 실패했어요.']]); }
+  } catch { if (!stale()) message('나라별 확인에 실패했어요.'); }
 }
 
 function card(title) {
@@ -157,9 +217,10 @@ document.getElementById('f').addEventListener('submit', async e => {
   try { t = parse(document.getElementById('q').value); }
   catch (err) { card('확인해 주세요')([['안내', err.message]]); return; }
 
-  const basic = card('기본'), dnsCard = card('DNS'), geo = card('IP 정보'), http = card('내 기기에서 접속'), globe = card('나라별 접속 (10개국)');
+  const basic = card('기본'), dnsCard = card('DNS'), geo = card('IP 정보'), http = card('내 기기에서 접속'), globe = globeCard();
   basic([['호스트', t.host], ['전체 주소', t.url]]);
-  [dnsCard, geo, http, globe].forEach(c => c([['상태', '조회 중…']]));
+  [dnsCard, geo, http].forEach(c => c([['상태', '조회 중…']]));
+  globe.message('조회 중…');
 
   world(t.url, globe, () => me !== run);
 
